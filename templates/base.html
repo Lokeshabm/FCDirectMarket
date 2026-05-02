@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'accounts:home' %}">
+            <span class="brand-mark">M</span>
+            <span class="brand-text">MarketPro</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navMarket" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">Market</a>
+                    <ul class="dropdown-menu" aria-labelledby="navMarket">
+                        <li><a class="dropdown-item" href="{% url 'consumerapp:market' 'inorganic' %}">Inorganic</a></li>
+                        <li><a class="dropdown-item" href="{% url 'consumerapp:market' 'organic' %}">Organic</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navFitiside" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">Fitiside</a>
+                    <ul class="dropdown-menu" aria-labelledby="navFitiside">
+                        <li><a class="dropdown-item" href="{% url 'farmerapp:fitside' 'inorganic' %}">Inorganic Offerings</a></li>
+                        <li><a class="dropdown-item" href="{% url 'farmerapp:fitside' 'organic' %}">Organic Offerings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'fitsideapp:dashboard' %}">My Fitiside Uploads</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navTools" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">Tools</a>
+                    <ul class="dropdown-menu" aria-labelledby="navTools">
+                        <li><a class="dropdown-item" href="{% url 'farmerapp:tools' 'buy' %}">Buy Tools</a></li>
+                        <li><a class="dropdown-item" href="{% url 'farmerapp:tools' 'rent' %}">Rent Tools</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'toolcomapp:dashboard' %}">Supplier Dashboard</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navStorage" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">Storage</a>
+                    <ul class="dropdown-menu" aria-labelledby="navStorage">
+                        <li><a class="dropdown-item" href="{% url 'consumerapp:storage' 'ac' %}">AC Storage</a></li>
+                        <li><a class="dropdown-item" href="{% url 'consumerapp:storage' 'normal' %}">Normal Storage</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'storageapp:dashboard' %}">Storage Partner Dashboard</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navUpload" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">Upload</a>
+                    <ul class="dropdown-menu" aria-labelledby="navUpload">
+                        <li><a class="dropdown-item" href="{% url 'farmerapp:upload_product' %}">Product</a></li>
+                        <li><a class="dropdown-item" href="{% url 'farmerapp:upload_tool' %}">Tool Offer</a></li>
+                        <li><a class="dropdown-item" href="{% url 'farmerapp:upload_transport' %}">Transport</a></li>
+                        <li><a class="dropdown-item" href="{% url 'farmerapp:upload_storage' %}">Storage</a></li>
+                        <li><a class="dropdown-item" href="{% url 'fitsideapp:upload' %}">Fitiside Product</a></li>
+                        <li><a class="dropdown-item" href="{% url 'toolcomapp:upload' %}">Tool Supplier</a></li>
+                        <li><a class="dropdown-item" href="{% url 'transportapp:upload' %}">Transport Provider</a></li>
+                        <li><a class="dropdown-item" href="{% url 'storageapp:upload' %}">Storage Provider</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto align-items-center">
+                {% if user.is_authenticated %}
+                    <li class="nav-item me-lg-3">
+                        <a class="nav-link notification-link position-relative" href="{% url 'accounts:notifications' %}">
+                            <span class="notification-icon">&#128276;</span>
+                            {% if notifications|length > 0 %}
+                                <span class="notification-badge">{{ notifications|length }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navProfile" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="profile-avatar">{{ user.phone|slice:":1"|upper }}</span>
+                            <span class="ms-2 profile-name">{{ user.phone }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navProfile">
+                            <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}">Dashboard</a></li>
+                            <li><a class="dropdown-item" href="{% url 'accounts:notifications' %}">Notifications</a></li>
+                            <li><a class="dropdown-item" href="{% url 'accounts:logout' %}">Logout</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'accounts:choose_role' %}">Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="main-content py-5">
+    <div class="container px-4">
+        {% if messages %}
+            <div class="message-stack">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

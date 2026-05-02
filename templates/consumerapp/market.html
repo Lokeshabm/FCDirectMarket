@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Market - {{ category|title }}</h2>
+<div class="market-grid">
+    {% for item in items %}
+        <div class="card card-lift">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
+            {% else %}
+                <div class="image-placeholder">No image uploaded</div>
+            {% endif %}
+            <div class="card-overlay">
+                <h5 class="card-title">{{ item.name }}</h5>
+                <p>{{ item.description|truncatechars:100 }}</p>
+                <div class="card-meta">
+                    <span>Qty: {{ item.quantity }}</span>
+                    <span>Price: ₹{{ item.price }}</span>
+                    <span>Seller: {{ item.farmer.phone }}</span>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">No market items found.</div>
+    {% endfor %}
+</div>
+{% endblock %}

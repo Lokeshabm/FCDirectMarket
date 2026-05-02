@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Consumer Dashboard</h2>
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group mb-4">
+            <a class="list-group-item list-group-item-action" href="{% url 'consumerapp:dashboard' %}">Home</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'consumerapp:market' 'inorganic' %}">Market - Inorganic</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'consumerapp:market' 'organic' %}">Market - Organic</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'consumerapp:storage' 'ac' %}">Storage - AC</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'consumerapp:storage' 'normal' %}">Storage - Normal</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'consumerapp:transporters' %}">Transporters</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'consumerapp:notifications' %}">Notifications</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'consumerapp:profile' %}">Profile</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h4>Welcome, {{ user.phone }}</h4>
+        <p>This dashboard gives you access to market listings, storage rooms, transporters, and your notifications.</p>
+    </div>
+</div>
+{% endblock %}

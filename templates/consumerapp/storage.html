@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Storage - {{ storage_type|upper }}</h2>
+<div class="market-grid">
+    {% for item in items %}
+        <div class="card card-lift">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.location }}">
+            {% else %}
+                <div class="image-placeholder">No image uploaded</div>
+            {% endif %}
+            <div class="card-overlay">
+                <h5 class="card-title">{{ item.location }}</h5>
+                <p>{{ item.description|truncatechars:100 }}</p>
+                <div class="card-meta">
+                    <span>Type: {{ item.storage_type|upper }}</span>
+                    <span>Capacity: {{ item.capacity }}</span>
+                    <span>₹{{ item.price_per_month }}/month</span>
+                    <span>Contact: {{ item.provider.phone }}</span>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">No storage rooms available.</div>
+    {% endfor %}
+</div>
+{% endblock %}

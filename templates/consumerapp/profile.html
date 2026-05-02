@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Consumer Profile</h2>
+<div class="card">
+    <div class="card-body">
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Role:</strong> {{ user.get_role_display }}</p>
+        <p><strong>Joined:</strong> {{ user.date_joined }}</p>
+    </div>
+</div>
+{% endblock %}

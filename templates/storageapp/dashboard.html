@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Storage Provider Dashboard</h2>
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group mb-4">
+            <a class="list-group-item list-group-item-action" href="{% url 'storageapp:dashboard' %}">Home</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'storageapp:upload' %}">Upload Storage</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h4>Your Storage Rooms</h4>
+        <div class="market-grid">
+            {% for item in items %}
+                <div class="card card-lift">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.location }}">
+                    {% else %}
+                        <div class="image-placeholder">No image uploaded</div>
+                    {% endif %}
+                    <div class="card-overlay">
+                        <h5 class="card-title">{{ item.storage_type|upper }}</h5>
+                        <p>{{ item.description|truncatechars:100 }}</p>
+                        <div class="card-meta">
+                            <span>Location: {{ item.location }}</span>
+                            <span>Capacity: {{ item.capacity }}</span>
+                            <span>₹{{ item.price_per_month }}/month</span>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="alert alert-info">No storage rooms uploaded yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

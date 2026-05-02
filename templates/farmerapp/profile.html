@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Farmer Profile</h2>
+<div class="card">
+    <div class="card-body">
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Role:</strong> {{ user.get_role_display }}</p>
+        <p><strong>Joined:</strong> {{ user.date_joined }}</p>
+        <a class="btn btn-secondary" href="{% url 'farmerapp:edit_profile' %}">Edit Profile</a>
+    </div>
+</div>
+{% endblock %}

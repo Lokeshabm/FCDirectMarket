@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Farmer Dashboard</h2>
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group mb-4">
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:dashboard' %}">Home</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:market' 'inorganic' %}">Market - Inorganic</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:market' 'organic' %}">Market - Organic</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:fitside' 'inorganic' %}">Fitiside - Inorganic</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:fitside' 'organic' %}">Fitiside - Organic</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:transporters' %}">Transporters</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:tools' 'buy' %}">Tools - Buy</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:tools' 'rent' %}">Tools - Rent</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:storage' 'ac' %}">Storage - AC</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:storage' 'normal' %}">Storage - Normal</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:upload_product' %}">Upload Product</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:upload_tool' %}">Upload Tool</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:upload_transport' %}">Upload Transport</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:upload_storage' %}">Upload Storage</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'farmerapp:profile' %}">Profile</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h4>Recent uploads</h4>
+        <h5>Products</h5>
+        <ul class="list-group mb-3">
+            {% for item in products %}
+                <li class="list-group-item">{{ item.name }} - {{ item.category }} - ₹{{ item.price }}</li>
+            {% empty %}
+                <li class="list-group-item">No products yet.</li>
+            {% endfor %}
+        </ul>
+        <h5>Tool Offers</h5>
+        <ul class="list-group mb-3">
+            {% for item in tool_offers %}
+                <li class="list-group-item">{{ item.name }} - {{ item.category }} - ₹{{ item.price }}</li>
+            {% empty %}
+                <li class="list-group-item">No tool offers yet.</li>
+            {% endfor %}
+        </ul>
+        <h5>Transport Offers</h5>
+        <ul class="list-group mb-3">
+            {% for item in transport_offers %}
+                <li class="list-group-item">{{ item.vehicle_type }}: {{ item.route_from }} to {{ item.route_to }}</li>
+            {% empty %}
+                <li class="list-group-item">No transport offers yet.</li>
+            {% endfor %}
+        </ul>
+        <h5>Storage Listings</h5>
+        <ul class="list-group mb-3">
+            {% for item in storage_offers %}
+                <li class="list-group-item">{{ item.storage_type }} storage at {{ item.location }} - ₹{{ item.price_per_month }}/month</li>
+            {% empty %}
+                <li class="list-group-item">No storage listings yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

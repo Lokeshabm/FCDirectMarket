@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Select your role</h2>
+<div class="row gy-3 mt-3">
+    {% for key, label in roles.items %}
+        <div class="col-md-4">
+            <a class="btn btn-outline-primary w-100 py-3" href="{% url 'accounts:register' key %}">{{ label }}</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Tools Company Dashboard</h2>
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group mb-4">
+            <a class="list-group-item list-group-item-action" href="{% url 'toolcomapp:dashboard' %}">Home</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'toolcomapp:upload' %}">Upload Tool</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h4>Your Tools</h4>
+        <div class="market-grid">
+            {% for item in items %}
+                <div class="card card-lift">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
+                    {% else %}
+                        <div class="image-placeholder">No image uploaded</div>
+                    {% endif %}
+                    <div class="card-overlay">
+                        <h5 class="card-title">{{ item.name }}</h5>
+                        <p>{{ item.description|truncatechars:100 }}</p>
+                        <div class="card-meta">
+                            <span>Category: {{ item.category }}</span>
+                            <span>Price: ₹{{ item.price }}</span>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="alert alert-info">No tools uploaded yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
